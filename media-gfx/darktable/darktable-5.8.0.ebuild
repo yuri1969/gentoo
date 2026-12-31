@@ -38,7 +38,7 @@ else
 	LANGS=" af de fi fr hu ja nb nl pl pt-BR ru sk sl sv uk zh-CN zh-TW"
 fi
 
-IUSE="X avif colord cpu_flags_x86_avx cpu_flags_x86_sse3 cups doc gamepad geolocation keyring gphoto2 graphicsmagick heif jpeg2k jpegxl kwallet lto lua midi opencl openmp openexr test tools wayland webp
+IUSE="X avif colord cpu_flags_x86_avx cpu_flags_x86_sse3 cups doc gamepad geolocation keyring gphoto2 graphicsmagick heif jpeg2k jpegxl kwallet lto lua midi opencl opencv openmp openexr test tools wayland webp
 	${LANGS// / l10n_}"
 
 REQUIRED_USE="lua? ( ${LUA_REQUIRED_USE} )"
@@ -89,6 +89,7 @@ DEPEND="dev-db/sqlite:3
 	lua? ( ${LUA_DEPS} )
 	midi? ( media-libs/portmidi )
 	opencl? ( virtual/opencl )
+	opencv? ( >=media-libs/opencv-4.0.0:=[features2d] )
 	openexr? ( media-libs/openexr:= )
 	webp? ( media-libs/libwebp:= )"
 RDEPEND="${DEPEND}
@@ -158,6 +159,7 @@ src_configure() {
 		-DUSE_LUA=$(usex lua)
 		-DUSE_MAP=$(usex geolocation)
 		-DUSE_OPENCL=$(usex opencl)
+		-DUSE_OPENCV=$(usex opencv)
 		-DUSE_OPENEXR=$(usex openexr)
 		-DUSE_OPENJPEG=$(usex jpeg2k)
 		-DUSE_OPENMP=$(usex openmp)
